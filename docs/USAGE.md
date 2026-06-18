@@ -289,6 +289,6 @@ claude --bare \
 
 **DeepSeek V4 ile verimli kodlama! 🚀**
 
-Tahribat.com / [@Liarhack](https://tahribat.com/@Liarhack)
+[@Liarhack](https://tahribat.com/@Liarhack) tarafından Tahribat.com üyeleri için yapılmıştır
 
 </div>

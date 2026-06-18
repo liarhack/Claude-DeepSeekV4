@@ -145,6 +145,6 @@ MIT Lisansı — detaylar için [LICENSE](LICENSE) dosyasına bakın.
 
 <div align="center">
 
-**Tahribat.com / [@Liarhack](https://tahribat.com/@Liarhack)** için yapılmıştır
+**[@Liarhack](https://tahribat.com/@Liarhack)** tarafından **Tahribat.com** üyeleri için yapılmıştır
 
 </div>
