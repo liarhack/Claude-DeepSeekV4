@@ -155,14 +155,18 @@ Yedeklenen dosyalar:
 - `key.env` → `key.env.backup`
 - `claude-deepseek-settings.json` → `claude-deepseek-settings.json.backup`
 
-### Yöntem 2: Manuel Değişiklik
+### Manuel Değişiklik
 
-1. `~/.config/mg-deepseek/key.env` dosyasını açın
+1. Ayar dosyasını açın:
+   - **Linux/macOS:** `~/.config/mg-deepseek/key.env`
+   - **Windows:** `%USERPROFILE%\.config\mg-deepseek\key.env`
 2. Yeni API anahtarını girin:
 
    ```bash
    export DEEPSEEK_API_KEY="sk-yeni-anahtar"
    ```
+
+   > **Windows notu:** Windows'ta API anahtarı `key.env` yerine `claude-deepseek-settings.json` içinde tutulur. Detaylar için [MANUAL_INSTALL_WINDOWS.md](MANUAL_INSTALL_WINDOWS.md) dosyasına bakın.
 
 3. Dosyayı kaydedin
 

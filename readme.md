@@ -54,7 +54,10 @@ Kurulum sırasında sizden DeepSeek API anahtarı istenir. Önce [platform.deeps
 
 ### Manuel Kurulum
 
-Tüm adımları kendiniz yapmak isterseniz: [docs/MANUAL_INSTALL.md](docs/MANUAL_INSTALL.md)
+Tüm adımları kendiniz yapmak isterseniz:
+
+- **Linux / macOS:** [docs/MANUAL_INSTALL_LINUX.md](docs/MANUAL_INSTALL_LINUX.md)
+- **Windows:** [docs/MANUAL_INSTALL_WINDOWS.md](docs/MANUAL_INSTALL_WINDOWS.md)
 
 ---
 
@@ -82,7 +85,8 @@ Claude-DeepSeekV4/
 ├── README.md                                 # Bu dosya
 ├── docs/
 │   ├── USAGE.md                              # Detaylı kullanım kılavuzu
-│   └── MANUAL_INSTALL.md                     # Manuel kurulum talimatları
+│   ├── MANUAL_INSTALL_LINUX.md               # Manuel kurulum (Linux/macOS)
+│   └── MANUAL_INSTALL_WINDOWS.md             # Manuel kurulum (Windows)
 ├── installer/
 │   ├── setup.py                              # Çapraz platform kurulum aracı (Python)
 │   ├── setup.sh                              # Linux/macOS kurulum aracı (Bash)

@@ -1,6 +1,8 @@
-# Manuel Kurulum
+# Manuel Kurulum — Linux / macOS
 
 Claude Code'un API çağrılarını **Anthropic yerine DeepSeek V4** üzerinden yönlendirme rehberi — aynı Claude Code arayüzü, aynı beceriler, aynı iş akışı.
+
+> Windows kullanıyorsanız: [MANUAL_INSTALL_WINDOWS.md](MANUAL_INSTALL_WINDOWS.md)
 
 ---
 
