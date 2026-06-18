@@ -1,48 +1,26 @@
-<div align="center">
+# Kullanım Kılavuzu
 
-  <h1>DeepSeek Entegrasyonunu Kullanma</h1>
+Kurulum sonrası DeepSeek V4'ü Claude Code ile nasıl kullanacağınızı, alias tanımlamayı ve karşılaşabileceğiniz sorunları bu belgede bulabilirsiniz.
 
-  *Kurulum, kullanım ve sorun giderme rehberi*
-
-</div>
+Kurulum henüz yapmadıysanız: [README.md](../README.md) dosyasındaki Hızlı Kurulum bölümüne bakın.
 
 ---
 
-## 🚀 Kurulum
+## İçindekiler
 
-> Kurulum talimatları için ana [README](../README.md) dosyasına bakın.
-
-### Hızlı Başlangıç
-
-#### Linux/macOS
-```bash
-# Repo kök dizinindeyken
-chmod +x installer/setup.sh
-./installer/setup.sh
-```
-
-#### Windows
-```powershell
-# Çift tıklayarak veya komut satırından
-installer\install.bat
-```
-
-**Kurulum sırasında sorulacaklar:**
-- Kurulum yöntemi: Otomatik (önerilen) veya Manuel
-- DeepSeek API anahtarı ([platform.deepseek.com](https://platform.deepseek.com)'dan alın)
-- Mevcut kurulum varsa: Geçersiz kıl / Koru / Manuel talimatlar göster
-
-### Manuel Kurulum
-
-Detaylı manuel kurulum talimatları için [MANUAL_INSTALL.md](MANUAL_INSTALL.md) dosyasına bakın.
+- [İlk Kullanım](#ilk-kullanım)
+- [Günlük Kullanım Seçenekleri](#günlük-kullanım-seçenekleri)
+- [Pratik Kullanım Örnekleri](#pratik-kullanım-örnekleri)
+- [Ayar Dosyası Konumları](#ayar-dosyası-konumları)
+- [API Anahtarını Değiştirme veya Yeniden Kurulum](#api-anahtarını-değiştirme-veya-yeniden-kurulum)
+- [Sorun Giderme](#sorun-giderme)
+- [Maliyet Karşılaştırması](#maliyet-karşılaştırması)
 
 ---
 
-## 🎯 Kurulum Sonrası İlk Kullanım
+## İlk Kullanım
 
-Kurulum tamamlandıktan sonra DeepSeek V4'ü Claude Code ile kullanmaya başlayabilirsiniz.
-
-### 1️⃣ Tek Kullanımlık Komut
+### Tek Kullanımlık Komut
 
 ```bash
 claude --bare \
@@ -51,9 +29,9 @@ claude --bare \
   "Bana auth, JWT ve testler içeren bir REST API yap"
 ```
 
-### 2️⃣ Doğrulama Testi
+### Doğrulama Testi
 
-İlk kullanımdan önce kurulumun doğru çalıştığını doğrulayın:
+Kurulumun doğru çalıştığını doğrulamak için:
 
 ```bash
 claude --bare \
@@ -69,7 +47,7 @@ grep "API REQUEST" /tmp/check.log | head -1
 
 ---
 
-## 📚 Günlük Kullanım Seçenekleri
+## Günlük Kullanım Seçenekleri
 
 ### Seçenek A: Her Komut için Manuel Bayraklar
 
@@ -86,19 +64,22 @@ claude --bare \
 
 Shell konfigürasyonunuza (`.zshrc`, `.bashrc`, PowerShell profili) takma ad ekleyin:
 
-**Linux/macOS (.zshrc veya .bashrc):**
+**Linux / macOS (.zshrc veya .bashrc):**
+
 ```bash
 alias claude-cheap='claude --bare --settings ~/.config/mg-deepseek/claude-deepseek-settings.json --model sonnet'
 ```
 
 **Windows PowerShell ($PROFILE):**
+
 ```powershell
 function claude-cheap {
     claude --bare --settings "$env:USERPROFILE\.config\mg-deepseek\claude-deepseek-settings.json" --model sonnet $args
 }
 ```
 
-**Kullanım:**
+Kullanım:
+
 ```bash
 # DeepSeek V4 Flash ile çalıştır
 claude-cheap "Bu kodu yeniden düzenle"
@@ -116,67 +97,61 @@ Aynı anda iki terminal açıp farklı arka uçları kullanın:
 | Terminal 1 | `claude --model opus "Sistem tasarımı yap"` | Varsayılan (Anthropic/Vertex/Bedrock) |
 | Terminal 2 | `claude-cheap "Kod yaz"` | DeepSeek V4 Flash |
 
+Farklı ayar kaynakları kullanıldığı için çakışma olmaz.
+
 ---
 
-## 🔧 Pratik Kullanım Örnekleri
+## Pratik Kullanım Örnekleri
 
-### Kod Yazma
 ```bash
+# Kod yazma
 claude-cheap "React ile bir todo list bileşeni yap"
-```
 
-### Kod İnceleme
-```bash
+# Kod inceleme
 claude-cheap "Bu dosyayı incele ve hataları düzelt"
-```
 
-### Test Yazma
-```bash
+# Test yazma
 claude-cheap "API için unit testler yaz"
-```
 
-### Refactoring
-```bash
+# Refactoring
 claude-cheap "Bu kodu temizle ve optimize et"
 ```
 
 ---
 
-## ⚙️ Ayar Dosyası Konumları
+## Ayar Dosyası Konumları
 
-| Platform | Konum |
-|----------|-------|
-| Linux/macOS | `~/.config/mg-deepseek/claude-deepseek-settings.json` |
-| Windows | `C:\Users\<KullanıcıAdı>\.config\mg-deepseek\claude-deepseek-settings.json` |
-
-**API Anahtarı Dosyası:**
-| Platform | Konum |
-|----------|-------|
-| Linux/macOS | `~/.config/mg-deepseek/key.env` |
-| Windows | `C:\Users\<KullanıcıAdı>\.config\mg-deepseek\key.env` |
+| Platform | Ayar Dosyası | API Anahtarı |
+|----------|--------------|--------------|
+| Linux / macOS | `~/.config/mg-deepseek/claude-deepseek-settings.json` | `~/.config/mg-deepseek/key.env` |
+| Windows | `C:\Users\<KullanıcıAdı>\.config\mg-deepseek\claude-deepseek-settings.json` | `C:\Users\<KullanıcıAdı>\.config\mg-deepseek\key.env` |
 
 ---
 
-## 🔄 API Anahtarını Değiştirme veya Yeniden Kurulum
+## API Anahtarını Değiştirme veya Yeniden Kurulum
 
 ### Yöntem 1: Installer'ı Tekrar Çalıştırın
 
-#### Linux/macOS
+**Linux / macOS:**
+
 ```bash
 ./installer/setup.sh
 ```
 
-#### Windows
+**Windows:**
+
 ```powershell
 python installer\setup.py
 ```
 
-**Mevcut kurulum varsa şu seçenekler sunulur:**
-1. **Mevcut kurulumu geçersiz kıl** — Eski dosyalar yedeklenir, yeni API anahtarı ile yeniden oluşturulur
-2. **Mevcut kurulumu koru ve çık** — Hiçbir değişiklik yapılmaz
-3. **Manuel moduna geç** — Manuel kurulum talimatları gösterilir
+Mevcut kurulum tespit edilirse şu seçenekler sunulur:
 
-**Yedekleme:** Eski dosyalar `.backup` uzantısı ile korunur:
+1. **Geçersiz kıl** — Eski dosyalar `.backup` uzantısıyla yedeklenir, yeni API anahtarı ile yeniden oluşturulur
+2. **Koru** — Hiçbir değişiklik yapılmadan çıkılır
+3. **Manuel talimatlar** — Manuel kurulum adımları gösterilir
+
+Yedeklenen dosyalar:
+
 - `key.env` → `key.env.backup`
 - `claude-deepseek-settings.json` → `claude-deepseek-settings.json.backup`
 
@@ -184,24 +159,27 @@ python installer\setup.py
 
 1. `~/.config/mg-deepseek/key.env` dosyasını açın
 2. Yeni API anahtarını girin:
+
    ```bash
    export DEEPSEEK_API_KEY="sk-yeni-anahtar"
    ```
+
 3. Dosyayı kaydedin
 
 ---
 
-## 🐛 Sorun Giderme
+## Sorun Giderme
 
-### "Auth conflict" Uyarısı
-**Sorun:** Claude Code hem ortam tokeni hem de OAuth girişi görüyor.
+### "Auth conflict" uyarısı
 
-**Çözüm:** `--bare` bayrağı kullanın (zorunlu)
+Claude Code hem ortam tokeni hem de OAuth girişi görüyor.
 
-### Hala Anthropic Yanıtları Alıyorum
-**Sorun:** Varsayılan arka uç hala kullanılıyor.
+**Çözüm:** Komutta `--bare` bayrağının bulunduğundan emin olun.
 
-**Çözüm:** Doğrulama testini çalıştırın:
+### Hala Anthropic yanıtları alıyorum
+
+Doğrulama testini çalıştırın:
+
 ```bash
 claude --bare \
   --settings ~/.config/mg-deepseek/claude-deepseek-settings.json \
@@ -214,81 +192,31 @@ grep "API REQUEST" /tmp/check.log
 
 | URL İçeriği | Arka Uç |
 |-------------|---------|
-| `projects/.../publishers/anthropic` | Vertex ❌ |
-| `bedrock-runtime` | AWS Bedrock ❌ |
-| `/anthropic/v1/messages` | DeepSeek ✅ |
+| `projects/.../publishers/anthropic` | Vertex |
+| `bedrock-runtime` | AWS Bedrock |
+| `/anthropic/v1/messages` | DeepSeek (doğru) |
 
-### Model Adı Hatası
-**Sorun:** `deepseek-v4-pro` gibi doğrudan model adları reddediliyor.
+Doğru URL'yi görmüyorsanız, ayar dosyasındaki boş-dizgi anahtarlarını kontrol edin.
+
+### Model adı hatası
+
+`deepseek-v4-pro` gibi doğrudan model adları reddediliyor.
 
 **Çözüm:** Her zaman `sonnet` veya `opus` kullanın. DeepSeek bunları otomatik olarak kendi modellerine eşler.
 
 ---
 
-## 💰 Maliyet Karşılaştırması
+## Maliyet Karşılaştırması
 
 | Model | Tahmini Maliyet | Kullanım Alanı |
-|-------|----------------|----------------|
+|-------|-----------------|----------------|
 | Claude Opus | Yüksek | Karmaşık problemler |
 | Claude Sonnet | Orta | Genel kodlama |
-| **DeepSeek V4 Flash** | **Düşük (~1¢)** | **Günlük kodlama** |
+| DeepSeek V4 Flash | Düşük | Günlük kodlama |
 | DeepSeek V4 Pro | Düşük | Düşünme süreci gerektiren görevler |
 
-**Tavsiye:** Günlük kodlama için DeepSeek V4 Flash kullanın, kritik karmaşık görevler için varsayılan arka ucunuzu kullanın.
+**Tavsiye:** Günlük kodlama için DeepSeek V4 Flash kullanın; kritik ve karmaşık görevler için varsayılan arka ucunuzu kullanın.
 
 ---
 
-## 📌 Özet
-
-### Kurulum
-```bash
-# Linux/macOS
-chmod +x installer/setup.sh && ./installer/setup.sh
-
-# Windows
-installer\install.bat
-```
-
-### Kurulum Kontrolü
-```bash
-ls ~/.config/mg-deepseek/
-```
-
-### İlk Test
-```bash
-claude --bare \
-  --settings ~/.config/mg-deepseek/claude-deepseek-settings.json \
-  --model sonnet \
-  "Merhaba dünya"
-```
-
-### Günlük Kullanım
-```bash
-# Alias ile (önerilen)
-claude-cheap "Yapılacak iş"
-
-# Veya manuel olarak
-claude --bare \
-  --settings ~/.config/mg-deepseek/claude-deepseek-settings.json \
-  --model sonnet \
-  "Yapılacak iş"
-```
-
-### Yeniden Kurulum / API Anahtarı Değiştirme
-```bash
-# Installer'ı tekrar çalıştırın
-./installer/setup.sh  # veya installer\install.bat (Windows)
-
-# Mevcut kurulumu geçersiz kıl seçeneğini seçin
-# Eski dosyalar otomatik yedeklenir
-```
-
----
-
-<div align="center">
-
-**DeepSeek V4 ile verimli kodlama! 🚀**
-
-[@Liarhack](https://tahribat.com/@Liarhack) tarafından Tahribat.com üyeleri için yapılmıştır
-
-</div>
+[@Liarhack](https://tahribat.com/@Liarhack) tarafından Tahribat.com üyeleri için yapılmıştır.

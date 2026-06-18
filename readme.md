@@ -1,37 +1,47 @@
-<div align="center">
+# Claude Code x DeepSeek V4
 
-# Claude Code × DeepSeek V4
+Claude Code'un API çağrılarını DeepSeek V4 üzerinden yönlendirin.
 
-**Claude Code'un API çağrılarını DeepSeek V4 üzerinden yönlendirin**
-
-Aynı Claude Code arayüzü · Aynı beceriler · Aynı iş akışı · Daha düşük maliyet
-
-[🚀 Hızlı Kurulum](#-hızlı-kurulum) · [📖 Kullanım](docs/USAGE.md) · [🐛 Sorun Giderme](#-sorun-giderme) · [📚 Kaynaklar](#-kaynaklar)
-
-</div>
+Aynı Claude Code arayüzü, aynı beceriler, aynı iş akışı — düşük maliyetle.
 
 ---
 
-## ✨ Ne yapar?
+## İçindekiler
 
-Bu proje, Claude Code'un `claude` komutunu Anthropic yerine **DeepSeek V4** backend'ine yönlendirir. Tek bir `--settings` dosyası ile çalışır; mevcut Claude Code kurulumunuzu bozmaz.
+- [Özellikler](#özellikler)
+- [Hızlı Kurulum](#hızlı-kurulum)
+- [Kullanım](#kullanım)
+- [Proje Yapısı](#proje-yapısı)
+- [Nasıl Çalışır?](#nasıl-çalışır)
+- [Sorun Giderme](#sorun-giderme)
+- [Kaynaklar](#kaynaklar)
+- [Lisans](#lisans)
 
-- ✅ Mevcut arka ucunuzla **yan yana** çalışır (çakışma yok)
-- ✅ Aynı Claude Code UI, beceriler ve iş akışı
-- ✅ Güvenli kurulum (API anahtarı gizli saklanır, dosya izinleri ayarlı)
-- ✅ Windows, Linux ve macOS desteği
+---
 
-## 🚀 Hızlı Kurulum
+## Özellikler
+
+- Mevcut arka ucunuzla (Anthropic, Vertex AI, AWS Bedrock) yan yana çalışır; çakışma yok
+- Aynı Claude Code arayüzü, beceriler ve iş akışı korunur
+- API anahtarı gizli girilir ve güvenli dosya izinleriyle saklanır
+- Windows, Linux ve macOS desteği
+- Otomatik veya manuel kurulum seçeneği
+
+---
+
+## Hızlı Kurulum
 
 ### Otomatik Kurulum (Önerilen)
 
 **Linux / macOS:**
+
 ```bash
 chmod +x installer/setup.sh
 ./installer/setup.sh
 ```
 
 **Windows:**
+
 ```powershell
 # Çift tıklayarak veya komut satırından:
 installer\install.bat
@@ -44,9 +54,11 @@ Kurulum sırasında sizden DeepSeek API anahtarı istenir. Önce [platform.deeps
 
 ### Manuel Kurulum
 
-Tüm adımları kendiniz yapmak isterseniz → **[docs/MANUAL_INSTALL.md](docs/MANUAL_INSTALL.md)**
+Tüm adımları kendiniz yapmak isterseniz: [docs/MANUAL_INSTALL.md](docs/MANUAL_INSTALL.md)
 
-## 📖 Kullanım
+---
+
+## Kullanım
 
 Kurulumdan sonra DeepSeek ile çalıştırmak için:
 
@@ -57,45 +69,53 @@ claude --bare \
   "Bana auth, JWT ve testler içeren bir REST API yap"
 ```
 
-> **Önemli:** `--bare` bayrağı gereklidir. Model adı `sonnet` veya `opus` olmalı (otomatik olarak DeepSeek V4 Flash'a eşlenir).
+> **Önemli:** `--bare` bayrağı gereklidir. Model adı `sonnet` veya `opus` olmalıdır (otomatik olarak DeepSeek V4 Flash'a eşlenir).
 
-Daha pratik kullanım için alias/takma ad kurulumu dahil tüm detaylar → **[docs/USAGE.md](docs/USAGE.md)**
+Daha pratik kullanım için alias/takma ad kurulumu dahil tüm detaylar: [docs/USAGE.md](docs/USAGE.md)
 
-## 📁 Proje Yapısı
+---
+
+## Proje Yapısı
 
 ```
 Claude-DeepSeekV4/
-├── README.md                      # Bu dosya
+├── README.md                                 # Bu dosya
 ├── docs/
-│   ├── USAGE.md                   # Detaylı kullanım kılavuzu
-│   └── MANUAL_INSTALL.md          # Manuel kurulum talimatları
+│   ├── USAGE.md                              # Detaylı kullanım kılavuzu
+│   └── MANUAL_INSTALL.md                     # Manuel kurulum talimatları
 ├── installer/
-│   ├── setup.py                   # Çapraz platform kurulum aracı (Python)
-│   ├── setup.sh                   # Linux/macOS kurulum aracı (Bash)
-│   └── install.bat                # Windows başlatıcı (Python bulur ve çalıştırır)
+│   ├── setup.py                              # Çapraz platform kurulum aracı (Python)
+│   ├── setup.sh                              # Linux/macOS kurulum aracı (Bash)
+│   └── install.bat                           # Windows başlatıcı
 ├── examples/
-│   ├── key.env.example            # Örnek API anahtarı dosyası
-│   └── claude-deepseek-settings.json.example  # Örnek ayar dosyası
+│   ├── key.env.example                       # Örnek API anahtarı dosyası
+│   └── claude-deepseek-settings.json.example # Örnek ayar dosyası
 ├── .github/
-│   └── ISSUE_TEMPLATE/            # GitHub issue şablonları
+│   ├── CONTRIBUTING.md
+│   └── ISSUE_TEMPLATE/bug_report.md
 ├── .gitignore
 ├── LICENSE
-└── Makefile                       # Kısayol komutları (make install)
+└── Makefile                                  # Kısayol komutları (make install)
 ```
 
-## 🔧 Nasıl Çalışır?
+---
+
+## Nasıl Çalışır?
 
 Claude Code iki yapılandırma anahtarını kabul eder:
 
 - `ANTHROPIC_BASE_URL` — API isteğinin nereye gönderileceği
 - `ANTHROPIC_AUTH_TOKEN` / `ANTHROPIC_API_KEY` — Kimlik doğrulama
 
-DeepSeek, `https://api.deepseek.com/anthropic` adresinde Anthropic uyumlu bir uç nokta sunar. Bu anahtarları `--settings` ile sağlayarak, global yapılandırmaya dokunmadan tek bir `claude` çağrısını DeepSeek'e yönlendirebilirsiniz. `--bare` bayrağı, OAuth anahtar zinciri ve otomatik algılanan sağlayıcıların (Vertex AI, AWS Bedrock) önceliğini almasını engeller.
+DeepSeek, `https://api.deepseek.com/anthropic` adresinde Anthropic uyumlu bir uç nokta sunar. Bu anahtarları `--settings` ile sağlayarak, global yapılandırmaya dokunmadan tek bir `claude` çağrısını DeepSeek'e yönlendirebilirsiniz.
 
-## 🐛 Sorun Giderme
+`--bare` bayrağı, OAuth anahtar zinciri ve otomatik algılanan sağlayıcıların (Vertex AI, AWS Bedrock) önceliği almasını engeller; bu nedenle zorunludur.
 
-<details>
-<summary><b>Hala Anthropic yanıtları alıyorum</b></summary>
+---
+
+## Sorun Giderme
+
+### Hala Anthropic yanıtları alıyorum
 
 Doğrulama testini çalıştırın:
 
@@ -109,27 +129,21 @@ grep "API REQUEST" /tmp/check.log
 |-------------|--------|
 | `projects/.../publishers/anthropic` | Vertex'e bağlısınız |
 | `bedrock-runtime` | AWS Bedrock üzerindesiniz |
-| `/anthropic/v1/messages` | ✅ DeepSeek (doğru) |
+| `/anthropic/v1/messages` | DeepSeek (doğru) |
 
-</details>
+### Auth conflict uyarısı
 
-<details>
-<summary><b>Auth conflict uyarısı</b></summary>
+Claude Code hem ortam tokeni hem de OAuth girişi görüyor. Komutta `--bare` bayrağının bulunduğundan emin olun.
 
-Claude Code hem ortam tokeni hem de OAuth girişi görüyor. `--bare` bayrağını kullandığınızdan emin olun.
-
-</details>
-
-<details>
-<summary><b>--model deepseek-v4-pro reddediliyor</b></summary>
+### --model deepseek-v4-pro reddediliyor
 
 Claude Code model adlarını Anthropic izin listesine göre doğrular. `sonnet` veya `opus` kullanın; DeepSeek bunu sunucu tarafında kendi modeline eşler.
 
-</details>
+Daha fazla çözüm için: [docs/USAGE.md](docs/USAGE.md)
 
-Daha fazla çözüm için → **[docs/USAGE.md](docs/USAGE.md#-sorun-giderme)**
+---
 
-## 📚 Kaynaklar
+## Kaynaklar
 
 | Kaynak | Link |
 |--------|------|
@@ -137,14 +151,12 @@ Daha fazla çözüm için → **[docs/USAGE.md](docs/USAGE.md#-sorun-giderme)**
 | DeepSeek Fiyatlandırma | [api-docs.deepseek.com/models-pricing](https://api-docs.deepseek.com/models-pricing) |
 | Claude Code Dokümantasyonu | [docs.anthropic.com/claude/docs/claude-code](https://docs.anthropic.com/claude/docs/claude-code) |
 
-## 📄 Lisans
+---
+
+## Lisans
 
 MIT Lisansı — detaylar için [LICENSE](LICENSE) dosyasına bakın.
 
 ---
 
-<div align="center">
-
-**[@Liarhack](https://tahribat.com/@Liarhack)** tarafından **Tahribat.com** üyeleri için yapılmıştır
-
-</div>
+[@Liarhack](https://tahribat.com/@Liarhack) tarafından Tahribat.com üyeleri için yapılmıştır.

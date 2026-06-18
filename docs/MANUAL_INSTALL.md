@@ -10,6 +10,8 @@ Otomatik kurulum aracını kullanmak istemiyorsanız, tüm adımları elle yapab
 2. Kaydolun
 3. Bir API anahtarı oluşturun, değeri kopyalayın (`sk-` ile başlar)
 
+---
+
 ## 2. Yapılandırma Dizini Oluşturun
 
 ### Linux / macOS
@@ -24,6 +26,8 @@ chmod 700 ~/.config/mg-deepseek
 ```powershell
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.config\mg-deepseek"
 ```
+
+---
 
 ## 3. API Anahtarını Kaydedin
 
@@ -41,6 +45,8 @@ source ~/.config/mg-deepseek/key.env
 Set-Content -Path "$env:USERPROFILE\.config\mg-deepseek\key.env" `
   -Value 'export DEEPSEEK_API_KEY="sk-anahtar-buraya"'
 ```
+
+---
 
 ## 4. Ayar Dosyasını Oluşturun
 
@@ -83,6 +89,8 @@ chmod 600 ~/.config/mg-deepseek/claude-deepseek-settings.json
 
 > **Neden boş dizgiler?** İlk 4 anahtardaki boş dizgiler Vertex / Bedrock / OAuth tabanlı varsayılanları etkisiz hale getirir. Alttaki 3 anahtar Claude Code'u DeepSeek'in Anthropic uyumlu uç noktasına yönlendirir.
 
+---
+
 ## 5. Doğrulayın
 
 ```bash
@@ -92,4 +100,4 @@ claude --bare \
   "Şunu cevapla: SWAP_TEST"
 ```
 
-Yanıt alırsanız kurulum başarılıdır! Kullanım detayları için [USAGE.md](USAGE.md) dosyasına bakın.
+Yanıt alırsanız kurulum başarılıdır. Kullanım detayları için [USAGE.md](USAGE.md) dosyasına bakın.
