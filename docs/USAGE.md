@@ -2,7 +2,7 @@
 
 Kurulum sonrası DeepSeek V4'ü Claude Code ile nasıl kullanacağınızı, alias tanımlamayı ve karşılaşabileceğiniz sorunları bu belgede bulabilirsiniz.
 
-Kurulum henüz yapmadıysanız: [README.md](../README.md) dosyasındaki Hızlı Kurulum bölümüne bakın.
+Kurulum henüz yapmadıysanız: [README.md](../readme.md) dosyasındaki Hızlı Kurulum bölümüne bakın.
 
 ---
 
