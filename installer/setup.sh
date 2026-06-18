@@ -2,6 +2,7 @@
 #
 # Claude DeepSeek V4 Setup Script for Linux/macOS
 # Automated installer script
+# Author: Tahribat.com / @Liarhack
 #
 # Usage:
 #   ./setup.sh            # Interactive installer

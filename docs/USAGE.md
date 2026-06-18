@@ -287,6 +287,8 @@ claude --bare \
 
 <div align="center">
 
-  **DeepSeek V4 ile verimli kodlama! 🚀**
+**DeepSeek V4 ile verimli kodlama! 🚀**
+
+Tahribat.com / [@Liarhack](https://tahribat.com/@Liarhack)
 
 </div>

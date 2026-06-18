@@ -2,6 +2,7 @@
 REM ============================================================
 REM  Claude DeepSeek V4 - Windows Installer Launcher
 REM  Usage: double-click install.bat or run from cmd/PowerShell
+REM  Author: Tahribat.com / @Liarhack
 REM ============================================================
 
 setlocal

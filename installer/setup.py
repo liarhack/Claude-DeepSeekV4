@@ -3,6 +3,8 @@
 Claude DeepSeek V4 Setup Script
 Platform-independent installer for Windows, Linux, and macOS.
 
+Author: Tahribat.com / @Liarhack
+
 Usage:
     python setup.py            # Interactive installer
     python setup.py --help     # Show help
